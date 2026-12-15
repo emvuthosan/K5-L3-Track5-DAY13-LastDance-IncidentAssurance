@@ -54,7 +54,7 @@ paginate: true
 
 ---
 
-<!-- Slide 5 · Phút 3–4 · Role C (@LETHESHIYING) · CHỜ ROLE C ĐIỀN -->
+<!-- Slide 5 · Phút 3–4 · Role C (@LETHESHIYING) -->
 ## 4. Framework: Kiểm soát AI và vận hành *(Phút 3–4 · Role C)*
 
 | Quyết định | Chủ | Kiểm soát và bằng chứng | Chỉ số |
@@ -83,7 +83,7 @@ Nâng mức trưởng thành từ **3 lên 4** (điểm trung bình 2,83 → t�
 
 ---
 
-<!-- Slide 7 · Phút 5–6 · Role C (@LETHESHIYING) · CHỜ ROLE C ĐIỀN -->
+<!-- Slide 7 · Phút 5–6 · Role C (@LETHESHIYING) -->
 ## 6. Chi phí năm đầu và bộ chỉ số quản trị *(Phút 5–6 · Role C)*
 
 - **Nguồn lực cần dự toán:** thời gian chủ hệ thống, an ninh và rủi ro AI; vận hành giám sát, kiểm định và lưu bằng chứng. Chưa có báo giá hay ngân sách được duyệt; trình Ban Giám đốc xác nhận trước khi cam kết.

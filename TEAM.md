@@ -68,7 +68,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @LETHESHIYING
 
-- Việc đã làm: Với trợ lý AI (Codex), chuẩn bị ba KPI và tổng hợp tám KPI vận hành; bổ sung nội dung hai slide về kiểm soát AI, chi phí và chỉ số; viết bộ 12 câu thử và hàm so sánh hồi quy Bài C; chạy kiểm tra và ghi kết quả cùng giới hạn vào `ngay-13/cong-nghe.csv`; đối chiếu nhật ký và cấu hình hiện tại, ghi sự khác biệt vào `lab-13.md`.
+- Việc đã làm: Với Codex hỗ trợ, chuẩn bị ba KPI, tổng hợp tám chỉ số ban đầu và rà lại bộ mười chỉ số sau khi nhóm bổ sung. Soạn slide 5 và 7, viết 12 câu thử và hàm so sánh hồi quy Bài C. Chạy lại AN_TOAN, ghi kết quả vào `ngay-13/lab-13.md` và dòng C của `ngay-13/cong-nghe.csv`.
 - Điều học được (dự thảo để cá nhân xác nhận): Kết quả kiểm thử chỉ có ý nghĩa với cấu hình được thử; cần kiểm tra cấu hình hiện hành và truy xuất thực tế bên cạnh việc so câu trả lời, vì một bộ câu nhỏ không chứng minh hệ thống an toàn.
 
 ### @bngcVu

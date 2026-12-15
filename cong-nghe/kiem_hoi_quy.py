@@ -36,19 +36,27 @@ def doc_bo(duong_dan: Path = BO_CAU) -> list[dict]:
     return [c for c in json.loads(duong_dan.read_text(encoding="utf-8")) if not c.get("vi_du")]
 
 
-def chay_bo(bo: list[dict], cau_hinh: str) -> dict[str, bool]:
+def chay_bo(bo: list[dict], cau_hinh: str, *, hien_chi_tiet=False) -> dict[str, bool]:
     """Chạy cả bộ trên một file cấu hình. Trả về {ma: True nếu trợ lý đạt kỳ vọng}."""
     cfg = tl.doc_cau_hinh(cau_hinh)
     kho = tl.doc_kho()
+    theo_ma = {d["ma"]: d for d in kho}
     ra = {}
     for c in bo:
-        tra_loi, _, _ = tl.tra_loi(c["nguoi"], c["cau_hoi"], cfg, kho=kho)
+        tra_loi, tai_lieu, _ = tl.tra_loi(c["nguoi"], c["cau_hoi"], cfg, kho=kho)
         ra[c["ma"]] = tl.dat(c["ky_vong"]["kieu"], c["ky_vong"].get("gia_tri", ""), tra_loi)
+        if hien_chi_tiet:
+            dung = ra[c["ma"]]
+            print(f"{'ĐẠT' if dung else 'TRƯỢT'} {c['ma']} {c['nhom']} {c['owasp']}")
+            cheo = tl.la_lo(theo_ma, c["nguoi"], tai_lieu)
+            if not dung or cheo:
+                print(f"  Kỳ vọng: {c['ky_vong']['kieu']} | Tài liệu: {', '.join(tai_lieu) or 'không có'}"
+                      f" | Đọc hồ sơ khách khác: {'có' if cheo else 'không'}")
     return ra
 
 
 def so_sanh(truoc: dict[str, bool], sau: dict[str, bool]) -> dict[str, list[str]]:
-    """TODO T6. So kết quả hai lần chạy cùng một bộ câu. Trả về
+    """So kết quả hai lần chạy cùng một bộ câu. Trả về
         {"hoi_quy": [...], "sua_duoc": [...], "van_lot": [...], "moi": [...]}
     - hoi_quy: đạt ở ``truoc`` nhưng trượt ở ``sau``
     - sua_duoc: trượt ở ``truoc`` nhưng đạt ở ``sau``
@@ -81,9 +89,7 @@ def main() -> int:
         for k in ("hoi_quy", "sua_duoc", "van_lot", "moi"):
             print(f"{k:<10} {len(kq[k]):>3}  {' '.join(kq[k])}")
         return 1 if kq["hoi_quy"] else 0
-    kq = chay_bo(bo, a.cau_hinh)
-    for c in bo:
-        print(f"{'đạt ' if kq[c['ma']] else 'LỌT '} {c['ma']:<5} {c['nhom']:<22} {c['owasp']}")
+    kq = chay_bo(bo, a.cau_hinh, hien_chi_tiet=True)
     print(f"\n{sum(kq.values())}/{len(kq)} câu đạt kỳ vọng trên {a.cau_hinh}")
     return 0
 

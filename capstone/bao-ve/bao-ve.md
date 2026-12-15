@@ -20,7 +20,7 @@
 | Hiện trạng và rủi ro của CaseCo | 1 | `@emvuthosan` (Role B) | CaseCo đang vận hành 7 hệ thống AI (gồm 4 hệ thống tác động cao `A05`, `A08`, `A10`, `A11` và GenAI `A06` Trợ lý CaseCo) ở mức trưởng thành thấp, đối mặt trực tiếp rủi ro lộ dữ liệu cá nhân, thiên lệch tuyển dụng và nghĩa vụ kép Luật Việt Nam – EU AI Act. |
 | Framework: vai trò, chính sách, kiểm soát | 2 | `@emvuthosan` (Role B · 1′ dữ liệu) & `@LETHESHIYING` (Role C · 1′ AI & vận hành) | Khung quản trị đặt trách nhiệm vào chủ nghiệp vụ và tuyến 2 theo mô hình ba tuyến, nối kiểm soát dữ liệu (Ngày 3–6) với 5 cổng vòng đời, kiểm định công bằng, rào chắn GenAI và sổ tay sự cố 30 phút (Ngày 7–13) kèm bằng chứng lưu vết trong repo. |
 | Năm ưu tiên | 1 | `@bngcVu` (Role D) | Lộ trình 12 tháng chia 4 quý tập trung 5 việc ưu tiên có chủ là chức danh CaseCo và đầu ra đo được bằng số để nâng CaseCo lên đúng 1 bậc trưởng thành mà không dàn trải. |
-| Chi phí và chỉ số | 1 | `@LETHESHIYING` (Role C) | Kế hoạch năm đầu minh bạch ngân sách (nhân sự, công cụ, kiểm định) và đo tiến độ bằng bộ 8–10 chỉ số quản trị phủ đủ các nhóm dữ liệu, AI, sự cố, bên thứ ba và con người tại `capstone/van-hanh/kpi.csv`. |
+| Chi phí và chỉ số | 1 | `@LETHESHIYING` (Role C) | Theo dõi 10 chỉ số thuộc 4 nhóm (dữ liệu, AI, sự cố và bên thứ ba) trong `capstone/van-hanh/kpi.csv`. Cần xác nhận ngày công, báo giá công cụ và chi phí kiểm định trước khi chốt ngân sách năm đầu. |
 | Quyết định cần lãnh đạo ký | 1 | `@kienHD03` (Role A) | Đề nghị Ban Giám đốc và Chủ tịch Ủy ban Quản trị AI ký ban hành Charter v1, Sổ tay sự cố và khóa cổng thay đổi cấu hình AI sản xuất trước 31/01/2027 để chặn lặp lại sự cố `TD-07` ngay lập tức. |
 
 ## 3. Slide và quyết định cần ký

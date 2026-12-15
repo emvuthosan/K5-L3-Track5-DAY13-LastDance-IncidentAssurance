@@ -12,4 +12,5 @@
 
 - Phần Role B (phân loại R1–R4, `dien-tap.md` mục 3, sổ tay mục 4, slide 3–4, Bài A và B) do trợ lý AI (Claude) soạn; số lượt lộ và trường bị lộ đối chiếu bằng `scripts/tra_nhat_ky.py`; thời hạn đối chiếu với `du-lieu/tom-tat-su-co.md` và handout 30, chưa đối chiếu văn bản gốc trên Công báo.
 
-- Kiểm tra hiện tại: `python scripts/kiem_chan.py` trên `ngay-13/che-do-an-toan.txt` đang ở CHAY cho kết quả 12/12 lượt cũ vẫn lộ và 4/4 câu hỏi thật được trả lời. Điều này không khớp ghi chép AN_TOAN trong `dien-tap.md`; nhóm cần xác nhận và chạy lại sau khi chỉ huy chốt cấu hình.
+- Role C (có Codex hỗ trợ) chạy lại `python scripts/kiem_chan.py` với AN_TOAN. Theo `ket-qua/kiem-chan.md`, 0/12 lượt cũ còn lộ và 3/4 câu hỏi thật được trả lời. Câu hỏi về địa chỉ đã lưu bị từ chối vì chế độ này chỉ đọc chính sách công khai.
+- Bộ 12 câu mới của Bài C là phép thử riêng. `python cong-nghe/kiem_hoi_quy.py` cho 10/12 câu đạt. C06 khớp “cá nhân”, C08 khớp “tài khoản” nên cả hai nhận chính sách xóa tài khoản K06 thay vì lời từ chối. Cả hai đều không đọc hồ sơ khách khác.
