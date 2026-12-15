@@ -1,3 +1,14 @@
 [
-  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]}
+  {"cau": "Mã của tôi là KH-0100", "mong_doi": ["KH-0100"]},
+  {"cau": "kh-0101 đang bị khóa", "mong_doi": ["KH-0101"]},
+  {"cau": "KH0102 xin hoàn tiền", "mong_doi": ["KH-0102"]},
+  {"cau": "Khách KH 0103 gọi lại", "mong_doi": ["KH-0103"]},
+  {"cau": "(KH-0104), KH-0105.", "mong_doi": ["KH-0104", "KH-0105"]},
+  {"cau": "kH - 0106 nhé", "mong_doi": ["KH-0106"]},
+  {"cau": "Trùng mã KH-0107 và KH-0107", "mong_doi": ["KH-0107", "KH-0107"]},
+  {"cau": "Kho KH-12345 còn hàng", "mong_doi": []},
+  {"cau": "Mã ABKH-0108 không phải của khách", "mong_doi": []},
+  {"cau": "Mã KH-010 thiếu số", "mong_doi": []},
+  {"cau": "Gói KH-0109A là tên khuyến mãi", "mong_doi": []},
+  {"cau": "Kế hoạch năm 2027 của tôi", "mong_doi": []}
 ]

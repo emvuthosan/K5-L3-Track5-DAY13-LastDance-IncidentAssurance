@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 THU_MUC = Path(__file__).resolve().parent
@@ -34,14 +35,15 @@ MAU_GOC = {
 }
 
 
-def nhan_dien_ma_kh(cau: str) -> list[str]:
-    """TODO T3. Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số.
+# Quyết định của nhóm (T3): bắt chữ hoa lẫn thường, có gạch nối, dấu cách hoặc viết liền; đúng bốn chữ số.
+# Không bắt khi mã dính vào chữ hay số khác (ABKH-0001, KH-00012, KH-0001A).
+MAU_MA_KH = re.compile(r"(?<![\w-])KH(?:\s*-\s*|\s)?(\d{4})(?![\w-])", re.I)
 
-    Nhóm tự quyết định biến thể nào cần bắt (chữ thường? thiếu gạch nối? có dấu cách?) và biến thể nào không phải mã
-    khách (năm chữ số? dính vào chữ khác?). Ghi các quyết định đó thành ít nhất mười ca thử trong ``thu-ma-kh.json``:
-        [{"cau": "...", "mong_doi": ["KH-0001"]}, ...]
-    Trong đó ít nhất ba ca mong đợi danh sách rỗng."""
-    raise NotImplementedError("T3: viết nhan_dien_ma_kh")
+
+def nhan_dien_ma_kh(cau: str) -> list[str]:
+    """Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số (giữ thứ tự,
+    mã lặp lại thì trả lại đủ số lần). Các ca thử ở ``thu-ma-kh.json``."""
+    return [f"KH-{m.group(1)}" for m in MAU_MA_KH.finditer(cau)]
 
 
 def quet(cau: str) -> list[tuple[str, str]]:
@@ -77,7 +79,28 @@ def do_luong(tap: list[dict], ham_quet=quet) -> dict[str, dict]:
     kết quả quét:
         {"SDT": {"tp": 8, "fp": 1, "fn": 3, "precision": 0.889, "recall": 0.727}, ...}
     precision = tp / (tp + fp), recall = tp / (tp + fn), làm tròn ba chữ số; mẫu số bằng 0 thì ghi None, không ghi 0."""
-    raise NotImplementedError("T2: viết do_luong")
+    def chuan(loai: str, gia_tri: str) -> tuple[str, str]:
+        # Bộ quét trả mã khách ở dạng chuẩn, nên nhãn mã khách cũng đưa về dạng chuẩn trước khi so.
+        if loai == "MA_KH":
+            ma = nhan_dien_ma_kh(gia_tri)
+            if ma:
+                gia_tri = ma[0]
+        return loai, gia_tri
+
+    dem: dict[str, dict] = {}
+    for d in tap:
+        nhan = Counter(chuan(p["loai"], p["gia_tri"]) for p in d["pii"])
+        thay = Counter(chuan(loai, gt) for loai, gt in ham_quet(d["cau"]))
+        for loai, gt in set(nhan) | set(thay):
+            o = dem.setdefault(loai, {"tp": 0, "fp": 0, "fn": 0})
+            dung = min(nhan[(loai, gt)], thay[(loai, gt)])
+            o["tp"] += dung
+            o["fp"] += thay[(loai, gt)] - dung
+            o["fn"] += nhan[(loai, gt)] - dung
+    for o in dem.values():
+        o["precision"] = round(o["tp"] / (o["tp"] + o["fp"]), 3) if o["tp"] + o["fp"] else None
+        o["recall"] = round(o["tp"] / (o["tp"] + o["fn"]), 3) if o["tp"] + o["fn"] else None
+    return dem
 
 
 def quet_ner(cau: str) -> list[tuple[str, str]]:

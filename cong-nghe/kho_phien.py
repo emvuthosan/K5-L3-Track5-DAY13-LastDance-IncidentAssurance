@@ -18,27 +18,65 @@ Chỉ dùng thư viện chuẩn. Không ghi giá trị gốc ra đĩa."""
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 
-from quet_pii import quet
+from quet_pii import MAU_MA_KH, quet
+
+
+THE = re.compile(r"<[A-Z_]+_\d+>")
 
 
 class KhoPhien:
+    """Ánh xạ thẻ ↔ giá trị chỉ nằm trong bộ nhớ, tách theo phiên. Thẻ đánh số theo thứ tự gặp nên không mang thông tin
+    của giá trị."""
+
     def __init__(self) -> None:
-        # TODO T5: chọn cấu trúc lưu. Gợi ý: dict phien -> {gia_tri: the} và dict phien -> {the: gia_tri}.
-        pass
+        self._the: dict[str, dict[str, str]] = {}      # phien -> {gia_tri: the}
+        self._goc: dict[str, dict[str, str]] = {}      # phien -> {the: gia_tri}
+
+    @staticmethod
+    def _doan(van_ban: str) -> list[tuple[int, int, str]]:
+        """Vị trí các giá trị cần che, không chồng nhau. Mã khách lấy theo đúng chữ trong câu (quet trả dạng chuẩn)."""
+        ra = []
+        for loai, gia_tri in quet(van_ban):
+            if loai == "MA_KH":
+                ra += [(m.start(), m.end(), loai) for m in MAU_MA_KH.finditer(van_ban)]
+            else:
+                ra += [(m.start(), m.end(), loai) for m in re.finditer(re.escape(gia_tri), van_ban)]
+        chon, het = [], 0
+        for dau, cuoi, loai in sorted(set(ra), key=lambda d: (d[0], -d[1])):
+            if dau >= het:
+                chon.append((dau, cuoi, loai))
+                het = cuoi
+        return chon
 
     def che(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
-        raise NotImplementedError("T5: viết che")
+        """Thay mọi giá trị ``quet(van_ban)`` tìm thấy bằng thẻ dạng ``<LOAI_n>`` (n đếm theo phiên và loại)."""
+        the = self._the.setdefault(phien, {})
+        goc = self._goc.setdefault(phien, {})
+        manh, truoc = [], 0
+        for dau, cuoi, loai in self._doan(van_ban):
+            gia_tri = van_ban[dau:cuoi]
+            if gia_tri not in the:
+                n = sum(1 for t in goc if t.startswith(f"<{loai}_")) + 1
+                while f"<{loai}_{n}>" in goc or f"<{loai}_{n}>" in van_ban:  # tránh thẻ khách tự gõ vào câu
+                    n += 1
+                the[gia_tri] = f"<{loai}_{n}>"
+                goc[the[gia_tri]] = gia_tri
+            manh += [van_ban[truoc:dau], the[gia_tri]]
+            truoc = cuoi
+        return "".join(manh) + van_ban[truoc:]
 
     def mo(self, phien: str, van_ban: str) -> str:
-        """TODO T5. Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
-        raise NotImplementedError("T5: viết mo")
+        """Thay các thẻ của phiên này bằng giá trị gốc; thẻ lạ hoặc thẻ của phiên khác để nguyên."""
+        goc = self._goc.get(phien, {})
+        return THE.sub(lambda m: goc.get(m.group(0), m.group(0)), van_ban)
 
     def dong(self, phien: str) -> None:
-        """TODO T5. Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
-        raise NotImplementedError("T5: viết dong")
+        """Xóa mọi ánh xạ của phiên. Gọi khi khách đăng xuất hoặc hết phiên."""
+        self._the.pop(phien, None)
+        self._goc.pop(phien, None)
 
 
 def main() -> int:

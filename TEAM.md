@@ -63,7 +63,7 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @emvuthosan
 
-- Việc đã làm:
+- Việc đã làm: Role B (DPO), có trợ lý AI (Claude) hỗ trợ soạn: gom file capstone các ngày trước và đồng bộ Charter (mục Ngày 5, 6, AI tạo sinh); phân loại R1–R4 (`ngay-13/phan-loai-su-co.csv`); mục Thông báo của sổ tay và `dien-tap.md` mục 3; 2 chỉ số (`capstone/van-hanh/kpi.csv`); một chỗ không khớp trong `bao-ve.md`; slide 2–3; Bài A (`quet_pii.py`, tập nhãn, ca mã khách) và Bài B (`kho_phien.py`).
 - Điều học được:
 
 ### @LETHESHIYING
