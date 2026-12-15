@@ -73,5 +73,5 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @bngcVu
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Role D (Pháp chế + Truyền thông), có trợ lý AI (Claude) hỗ trợ soạn: rà Ngày 8, 10 với `xep-loai-rui-ro.csv` và sửa mục "Tuân thủ pháp luật về AI" của Charter (từ 10 hệ thống, EU 2 `CAO` về 7 hệ thống, EU 3 `CAO`); viết 7 điều khoản còn thiếu cho hợp đồng NovaLM (`ngay-13/dieu-khoan-thieu.csv`); viết người phát ngôn và thông cáo ba câu ở `dien-tap.md` mục 4; lộ trình 4 quý gồm 9 việc và mức trưởng thành 3 lên 4 (`lo-trinh.csv`, `lo-trinh.md`); góp 2 chỉ số vào `capstone/van-hanh/kpi.csv`; slide 6 Năm ưu tiên; chỗ không khớp thứ ba, câu hỏi pháp lý và mục 4–5 của `bao-ve.md`; Bài E (`kiem_bom.py` với 15 trọng số, `novalm-mlbom.json`, dòng E của `cong-nghe.csv`, độ đầy đủ 36,0/100).
+- Điều học được (dự thảo để cá nhân xác nhận): Hợp đồng chỉ ràng buộc được điều đo được. Cụm "thời gian hợp lý" ở Điều 6 hở với hạn 72 giờ của CaseCo, nên phải đổi thành 24 giờ. Khi cần kê khai một mô hình đóng như NovaLM, những ô phải ghi `KHONG_RO` (phiên bản, dữ liệu huấn luyện) chính là câu hỏi cần gửi nhà cung cấp. Hợp đồng chỉ chia chi phí, không chuyển trách nhiệm của CaseCo trước khách và cơ quan quản lý.
