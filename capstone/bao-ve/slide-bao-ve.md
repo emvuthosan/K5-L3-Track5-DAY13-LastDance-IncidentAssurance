@@ -57,13 +57,13 @@ paginate: true
 <!-- Slide 5 · Phút 3–4 · Role C (@LETHESHIYING) · CHỜ ROLE C ĐIỀN -->
 ## 4. Framework: Kiểm soát AI và vận hành *(Phút 3–4 · Role C)*
 
-> *[TODO — Role C (`@LETHESHIYING`) điền nội dung slide này trước 12:00]*
-> *Yêu cầu rubric: đủ 5 trường — quyết định gì, ai quyết, control nào, bằng chứng ở đâu, chỉ số nào.*
+| Quyết định | Chủ | Kiểm soát và bằng chứng | Chỉ số |
+|---|---|---|---|
+| Phân cấp và duyệt hệ thống AI | `RR_AI`, cấp phê duyệt theo rủi ro | Sổ đăng ký, hồ sơ đánh giá và chính sách AI | 100% hệ thống có chủ và phân cấp |
+| Thay đổi cấu hình sản xuất | `CHU_HT` | Phê duyệt và kiểm thử hồi quy trên cấu hình đích; nhật ký thay đổi | 100% thay đổi được duyệt và kiểm thử đạt |
+| Khoanh vùng và giữ chứng cứ | `RR_AI`, `AN_NINH` | Sổ tay sự cố, kết quả thử lại và điểm kiểm độc lập | 100% sự cố mức 1 khoanh vùng trong 30 phút |
 
-- Phân cấp AI, 5 cổng vòng đời G1–G5 & kiểm định công bằng DI ≥ 0,80 (Ngày 7, 9, 10, 11): …
-- Phòng thủ nhiều lớp AI tạo sinh & bộ kiểm thử hồi quy (Ngày 12, 13): …
-- Sổ tay sự cố 30 phút & bảo toàn bằng chứng (Ngày 13): …
-
+Trợ lý dùng lọc đầu vào, truy xuất theo quyền, tách lệnh, kiểm nguồn và che dữ liệu; từng lớp có giới hạn.
 ---
 
 <!-- Slide 6 · Phút 4–5 · Role D (@bngcVu) · CHỜ ROLE D ĐIỀN -->
@@ -82,14 +82,12 @@ paginate: true
 <!-- Slide 7 · Phút 5–6 · Role C (@LETHESHIYING) · CHỜ ROLE C ĐIỀN -->
 ## 6. Chi phí năm đầu và bộ chỉ số quản trị *(Phút 5–6 · Role C)*
 
-> *[TODO — Role C (`@LETHESHIYING`) điền nội dung slide này trước 12:00 từ `capstone/van-hanh/kpi.csv`]*
-
-- Dự toán nguồn lực năm đầu (nhân sự, công cụ, kiểm định, ngân sách): …
-- 4–5 chỉ số quản trị trọng yếu dẫn đường (công thức, mục tiêu, chủ sở hữu):
-  - Khoanh vùng sự cố Mức 1 ≤ 30 phút (`100%`, chủ `RR_AI`)
-  - Thay đổi cấu hình AI sản xuất có duyệt & hồi quy (`100%`, chủ `CHU_HT`)
-  - *(Thêm các chỉ số từ `ngay-13/kpi.csv` và `capstone/van-hanh/kpi.csv`)*
-
+- **Nguồn lực cần dự toán:** thời gian chủ hệ thống, an ninh và rủi ro AI; vận hành giám sát, kiểm định và lưu bằng chứng. Chưa có báo giá hay ngân sách được duyệt; trình Ban Giám đốc xác nhận trước khi cam kết.
+- **Sự cố:** số sự cố mức 1 khoanh vùng ≤30 phút / tổng số sự cố mức 1: mục tiêu 100% (`RR_AI`).
+- **Thay đổi AI:** số thay đổi được duyệt và kiểm thử đạt / tổng số thay đổi: 100% (`CHU_HT`).
+- **Dữ liệu:** số lượt đọc hồ sơ khách khác: 0/ngày (`CHU_DL`).
+- **Nhà cung cấp:** số nhà cung cấp AI có hồ sơ rà soát hợp đồng / tổng số nhà cung cấp AI: 100% (`PHAP_CHE`).
+- Nếu mẫu số bằng 0, báo không phát sinh; không coi là đạt 100%. Nguồn và tần suất trong `capstone/van-hanh/kpi.csv`.
 ---
 
 <!-- Slide 8 · Phút 6–7 · Role A (@kienHD03) · ĐÃ HOÀN THIỆN -->

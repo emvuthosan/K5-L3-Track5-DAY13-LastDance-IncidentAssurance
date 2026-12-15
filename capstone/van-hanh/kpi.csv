@@ -1,9 +1,9 @@
 nhom,ten,cong_thuc,muc_tieu,tan_suat,chu,nguon_du_lieu
-SU_CO,Tỷ lệ sự cố mức 1 được khoanh vùng trong 30 phút,Số sự cố mức 1 được chuyển sang AN_TOAN hoặc TAT trong tối đa 30 phút kể từ lúc phát hiện / Tổng số sự cố mức 1 x 100%,100%,Hằng tháng,RR_AI,Sổ sự cố và nhật ký thay đổi cấu hình sản xuất
-AI,Tỷ lệ thay đổi cấu hình AI sản xuất có phê duyệt và kiểm thử hồi quy,Số thay đổi cấu hình hệ thống AI trên sản xuất có người duyệt đúng thẩm quyền và chạy lại bộ kiểm thử hồi quy đạt 100% trên môi trường đích / Tổng số thay đổi cấu hình sản xuất x 100%,100% (0 thay đổi chưa duyệt),Hằng tuần,CHU_HT,Nhật ký thay đổi cấu hình (nhat-ky-thay-doi.csv) và báo cáo CI kiểm thử hồi quy
-DU_LIEU,Số lượt trợ lý đọc hồ sơ của khách khác người đang đăng nhập,"Đếm số lượt trong nhật ký truy xuất có chủ hồ sơ khác tài khoản đang đăng nhập (chu != nguoi) trong ngày",0 lượt mỗi ngày,Hằng ngày,CHU_DL,Nhật ký truy xuất của trợ lý (scripts/tra_nhat_ky.py --lo)
+SU_CO,Tỷ lệ sự cố mức 1 được khoanh vùng trong 30 phút,Số sự cố mức 1 được khoanh vùng trong 30 phút / tổng số sự cố mức 1 x 100%,100%,Hằng tháng,RR_AI,Sổ sự cố và nhật ký thay đổi cấu hình sản xuất
+AI,Tỷ lệ thay đổi cấu hình AI sản xuất có phê duyệt và kiểm thử hồi quy,Số thay đổi cấu hình sản xuất được duyệt và kiểm thử hồi quy đạt / tổng số thay đổi cấu hình sản xuất x 100%,100%,Hằng tuần,CHU_HT,Nhật ký thay đổi cấu hình và báo cáo kiểm thử hồi quy
+DU_LIEU,Số lượt trợ lý đọc hồ sơ của khách khác người đang đăng nhập,Số lượt truy xuất có chủ hồ sơ khác tài khoản đang đăng nhập trong ngày,0 lượt mỗi ngày,Hằng ngày,CHU_DL,Nhật ký truy xuất của trợ lý
 SU_CO,Tỷ lệ sự cố dữ liệu cá nhân được thông báo trong 72 giờ,Số sự cố phải thông báo đã gửi cơ quan chuyên trách trong 72 giờ kể từ lúc phát hiện / Tổng số sự cố phải thông báo x 100%,100%,Hằng quý,DPO,Sổ sự cố và biên nhận gửi thông báo
-…,…,…,…,…,…,…
-…,…,…,…,…,…,…
-…,…,…,…,…,…,…
-…,…,…,…,…,…,…
+BEN_THU_BA,Tỷ lệ nhà cung cấp AI đang dùng có hồ sơ rà soát hợp đồng,Số nhà cung cấp AI đang dùng có hồ sơ rà soát hợp đồng / tổng số nhà cung cấp AI đang dùng x 100%,100%,Hằng quý,PHAP_CHE,Danh mục nhà cung cấp và hồ sơ rà soát hợp đồng
+AI,Tỷ lệ hệ thống AI có chủ và phân cấp trong sổ đăng ký,Số hệ thống AI có chủ và phân cấp trong sổ / tổng số hệ thống AI trong danh mục x 100%,100%,Hằng quý,RR_AI,Danh mục AI và sổ đăng ký AI
+AI,Tỷ lệ hệ thống AI đến hạn được thẩm định lại,Số hệ thống AI đến hạn đã thẩm định lại / tổng số hệ thống AI đến hạn x 100%,100%,Hằng quý,RR_AI,Sổ đăng ký AI và biên bản thẩm định
+SU_CO,Tỷ lệ sự cố có lưu bằng chứng toàn vẹn,Số sự cố có điểm kiểm nhật ký được lưu độc lập / tổng số sự cố cần bảo toàn nhật ký x 100%,100%,Hằng tháng,AN_NINH,Sổ sự cố và biên nhận điểm kiểm độc lập

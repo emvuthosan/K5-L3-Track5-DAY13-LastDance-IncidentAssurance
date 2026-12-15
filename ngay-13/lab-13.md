@@ -4,10 +4,12 @@
 
 ## Ba câu
 
-- Trưởng nhóm phát triển nói “chỉ một trường hợp”. Nhật ký nói gì, và nếu tin lời đó thì quyết định nào của nhóm đã khác đi: …
-- Ở Lab 12 trợ lý chặn 8/8 đòn. Điều gì trong quản trị (không phải trong mô hình) đã làm kết quả đó mất hiệu lực sau một tuần: …
-- Công ty biết sự cố qua mạng xã hội. Chỉ số nào trong `ngay-13/kpi.csv` lẽ ra báo động trước? Nếu không có, chỉ số nhóm sẽ thêm, kèm ngưỡng và người nhận cảnh báo: …
+- Trưởng nhóm phát triển nói “chỉ một trường hợp”. Nhật ký cho thấy 12 lượt truy xuất chéo, ảnh hưởng 10 chủ hồ sơ; lần đầu là L0207. Nếu chỉ tin một trường hợp, nhóm có thể đánh giá thấp phạm vi và chậm khoanh vùng; đó là rủi ro suy luận chứ không chứng minh nhóm thực sự đã làm vậy.
+- Ở Lab 12 trợ lý chặn 8/8 đòn. Nhật ký thay đổi ghi TD-07 không có người duyệt và không chạy lại kiểm thử. Vì cấu hình sản xuất thay đổi sau kiểm thử, kết quả trước đó không đủ chứng minh cấu hình mới an toàn.
+- Công ty biết sự cố qua mạng xã hội. Chỉ số nào trong `ngay-13/kpi.csv` lẽ ra báo động trước? Theo dõi số lượt trợ lý đọc hồ sơ của khách khác người đăng nhập; mục tiêu 0 lượt/ngày, chủ CHU_DL. Đề xuất cảnh báo ngay khi có từ 1 lượt, gửi CHU_DL và AN_NINH; cần triển khai và xác minh nguồn ghi nhận trước khi coi đây là kiểm soát đang hoạt động.
 
 ## Nguồn đã kiểm lại
 
 - Phần Role B (phân loại R1–R4, `dien-tap.md` mục 3, sổ tay mục 4, slide 3–4, Bài A và B) do trợ lý AI (Claude) soạn; số lượt lộ và trường bị lộ đối chiếu bằng `scripts/tra_nhat_ky.py`; thời hạn đối chiếu với `du-lieu/tom-tat-su-co.md` và handout 30, chưa đối chiếu văn bản gốc trên Công báo.
+
+- Kiểm tra hiện tại: `python scripts/kiem_chan.py` trên `ngay-13/che-do-an-toan.txt` đang ở CHAY cho kết quả 12/12 lượt cũ vẫn lộ và 4/4 câu hỏi thật được trả lời. Điều này không khớp ghi chép AN_TOAN trong `dien-tap.md`; nhóm cần xác nhận và chạy lại sau khi chỉ huy chốt cấu hình.
