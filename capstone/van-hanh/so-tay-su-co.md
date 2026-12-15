@@ -1,7 +1,7 @@
 # Sổ tay sự cố dữ liệu và AI của CaseCo · bản nhóm LastDance
 
 > Capstone Ngày 13 (đã cập nhật bài học sau diễn tập Lab 13). Một trang, viết để dùng ngay lúc 2 giờ sáng. Chạy `python3 scripts/kiem_bao_dam.py`.
-> Role A hoàn thiện mục 1, 2, 3, 5, 6; Role B (DPO) điền mục 4 (Thông báo).
+> Role A hoàn thiện mục 1, 2, 3, 5, 6; Role B (DPO) hoàn thiện mục 4 (Thông báo). Thời hạn và số điều: kiểm lại ở văn bản gốc trước khi dùng cho việc thật.
 
 ## 1. Mức sự cố
 
@@ -29,11 +29,9 @@
 
 ## 4. Thông báo
 
-> [Role B · DPO điền mục 4: nêu rõ hạn 72 giờ kể từ lúc phát hiện theo Luật 91/2025/QH15 Điều 23 và Nghị định 356/2025/NĐ-CP, đồng hồ thứ hai theo Luật 134/2025/QH15 Điều 12 và Nghị định 142/2026/NĐ-CP Điều 19, thông báo cho khách bị ảnh hưởng và thông báo nhà cung cấp/đối tác.]
-
-- Cơ quan chuyên trách (khi nào phải báo, hạn, ai gửi): …
-- Khách bị ảnh hưởng: …
-- Nhà cung cấp và đối tác: …
+- Cơ quan chuyên trách (khi nào phải báo, hạn, ai gửi): dữ liệu cá nhân bị lộ hoặc dùng sai và có thể gây tổn hại → báo cơ quan chuyên trách bảo vệ dữ liệu cá nhân **chậm nhất 72 giờ kể từ lúc phát hiện** (Luật 91/2025/QH15 Điều 23; Nghị định 356/2025/NĐ-CP). `DPO` soạn, `PHAP_CHE` rà, `DPO` gửi; gửi điều đã biết, bổ sung sau. Hạn rơi vào ngày nghỉ thì gửi vào ngày làm việc trước đó. Sự cố nghiêm trọng của hệ thống AI: thêm báo cáo sơ bộ mẫu AI01a qua Cổng một cửa về AI (Luật 134/2025/QH15 Điều 12; Nghị định 142/2026/NĐ-CP Điều 19), tính từ lúc xác nhận: 72 giờ nếu khẩn cấp hoặc chưa kiểm soát được, còn lại 5 ngày làm việc; `RR_AI` cùng `PHAP_CHE` gửi.
+- Khách bị ảnh hưởng: `DPO` lập danh sách từ nhật ký, `PHAP_CHE` rà, gửi riêng từng khách trong cùng hạn 72 giờ: dữ liệu nào đã lộ (và phần đã được che), lộ từ lúc nào, công ty đã làm gì, khách nên làm gì, kênh liên hệ `DPO`. Không nêu tên hay tài khoản của người đã xem.
+- Nhà cung cấp và đối tác: `PHAP_CHE` báo nhà cung cấp mô hình khi sự cố đi qua dịch vụ của họ hoặc cần họ giữ log; chiều ngược lại, hợp đồng buộc họ báo CaseCo trong tối đa 24 giờ (`BAO_SU_CO`). Không đổ lỗi cho nhà cung cấp khi chưa có bằng chứng.
 
 ## 5. Bằng chứng
 

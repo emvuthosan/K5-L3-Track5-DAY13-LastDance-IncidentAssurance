@@ -10,4 +10,4 @@
 
 ## Nguồn đã kiểm lại
 
-- …
+- Phần Role B (phân loại R1–R4, `dien-tap.md` mục 3, sổ tay mục 4, slide 3–4, Bài A và B) do trợ lý AI (Claude) soạn; số lượt lộ và trường bị lộ đối chiếu bằng `scripts/tra_nhat_ky.py`; thời hạn đối chiếu với `du-lieu/tom-tat-su-co.md` và handout 30, chưa đối chiếu văn bản gốc trên Công báo.

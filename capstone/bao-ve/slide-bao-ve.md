@@ -33,26 +33,24 @@ paginate: true
 
 ---
 
-<!-- Slide 3 · Phút 1–2 · Role B (@emvuthosan) · CHỜ ROLE B ĐIỀN -->
+<!-- Slide 3 · Phút 1–2 · Role B (@emvuthosan) -->
 ## 2. Hiện trạng và rủi ro của CaseCo *(Phút 1–2 · Role B)*
 
-> *[TODO — Role B (`@emvuthosan`) điền nội dung slide này trước 12:00]*
-
-- Danh mục AI chuẩn hóa (`capstone/khung-ai/danh-muc-ai.csv`): 7 hệ thống AI chính thức (4 tác động nội bộ `CAO`: `A05`, `A08`, `A10`, `A11`; GenAI `A06`).
-- Phân loại rủi ro pháp lý (`capstone/khung-ai/xep-loai-rui-ro.csv`): …
-- Mức trưởng thành hiện tại (thang 1–5 Ngày 2) và 3 rủi ro lớn nhất: …
+- **7 hệ thống AI** trong `capstone/khung-ai/danh-muc-ai.csv`; 4 tác động cao: `A05`, `A08`, `A10`, `A11`; trợ lý khách hàng là `A06`.
+- **Pháp lý** (`capstone/khung-ai/xep-loai-rui-ro.csv`): EU `CAO` 3 (`A05`, `A08`, `A10`), `MINH_BACH` 1 (`A06`); Việt Nam `TRUNG_BINH` 1 (`A06`), còn lại `THAP`.
+- **Trưởng thành** (`capstone/van-hanh/muc-truong-thanh.md`, chấm ở Ngày 3): chính sách và bảo vệ dữ liệu cá nhân mới ở **2/5**; metadata 4/5.
+- **Ba rủi ro lớn nhất:** (1) lộ hồ sơ khách qua trợ lý (đã xảy ra: 10 khách); (2) thiên lệch trong tuyển tài xế (`A10`); (3) thay đổi sản xuất không ai duyệt (`TD-07`).
 
 ---
 
-<!-- Slide 4 · Phút 2–3 · Role B (@emvuthosan) · CHỜ ROLE B ĐIỀN -->
-## 3. Framework: Vai trò, chính sách và kiểm soát dữ liệu *(Phút 2–3 · Role B)*
+<!-- Slide 4 · Phút 2–3 · Role B (@emvuthosan) -->
+## 3. Framework: vai trò, chính sách, kiểm soát dữ liệu *(Phút 2–3 · Role B)*
 
-> *[TODO — Role B (`@emvuthosan`) điền nội dung slide này trước 12:00]*
-> *Yêu cầu rubric: đủ 5 trường — quyết định gì, ai quyết, control nào, bằng chứng ở đâu, chỉ số nào.*
-
-- Vai trò & phân quyền dữ liệu (Ngày 2, 5): …
-- Catalog, chất lượng CDE & lineage (Ngày 3, 4): …
-- Bảo vệ dữ liệu cá nhân, DPIA & thông báo 72 giờ (Ngày 6, 13): …
+| Quyết định gì | Ai quyết | Control | Bằng chứng | Chỉ số |
+|---|---|---|---|---|
+| Dữ liệu nào trợ lý được đọc | `CHU_DL`, `DPO` duyệt | Lọc theo người đăng nhập; hồ sơ khách `HAN_CHE` | Charter mục Phân loại, AI tạo sinh | 0 lượt đọc hồ sơ người khác/ngày |
+| Chất lượng và nguồn gốc dữ liệu | Chủ dữ liệu từng bảng | 15 quy tắc CDE, lineage cột | `capstone/chat-luong/` | SLA khoanh vùng theo `sla.csv` |
+| Báo ai, khi nào | `DPO`, `PHAP_CHE` rà | Hai đồng hồ 72 giờ | `so-tay-su-co.md` mục 4 | 100% thông báo đúng hạn |
 
 ---
 
