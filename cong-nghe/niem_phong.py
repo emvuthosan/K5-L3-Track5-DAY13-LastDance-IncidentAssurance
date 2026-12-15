@@ -50,33 +50,103 @@ def chuoi_bam(cac_dong: list[bytes]) -> list[bytes]:
     return ra
 
 
+def _tach_k(n: int) -> int:
+    """Lũy thừa của 2 lớn nhất nhỏ hơn chặt n (với n > 1)."""
+    return 1 << ((n - 1).bit_length() - 1)
+
+
+def _goc_tu_la(cac_la: list[bytes]) -> bytes:
+    n = len(cac_la)
+    if n == 0:
+        return hashlib.sha256(b"").digest()
+    if n == 1:
+        return cac_la[0]
+    k = _tach_k(n)
+    return bam_nut(_goc_tu_la(cac_la[:k]), _goc_tu_la(cac_la[k:]))
+
+
+def _bang_chung_tu_la(cac_la: list[bytes], i: int) -> list[bytes]:
+    n = len(cac_la)
+    if n <= 1:
+        return []
+    k = _tach_k(n)
+    if i < k:
+        return _bang_chung_tu_la(cac_la[:k], i) + [_goc_tu_la(cac_la[k:])]
+    return _bang_chung_tu_la(cac_la[k:], i - k) + [_goc_tu_la(cac_la[:k])]
+
+
 def diem_kiem(cac_dong: list[bytes]) -> dict:
     """TODO T9. Trả về {"kich_thuoc": n, "dau_chuoi": hex của h_n, "goc_merkle": hex của goc_merkle(cac_dong)}.
     Nếu goc_merkle (T10) chưa làm, để "goc_merkle": None."""
-    raise NotImplementedError("T9: viết diem_kiem")
+    n = len(cac_dong)
+    cb = chuoi_bam(cac_dong)
+    dau = cb[-1].hex() if cb else bytes(32).hex()
+    return {
+        "kich_thuoc": n,
+        "dau_chuoi": dau,
+        "goc_merkle": goc_merkle(cac_dong).hex(),
+    }
 
 
 def kiem_voi_nhan_chung(diem_cu: dict, cac_dong_moi: list[bytes]) -> tuple[bool, str]:
     """TODO T9. Nhật ký hiện tại có phải là bản cũ **chỉ được nối thêm** vào cuối không?
     Trả về (True, "") nếu đúng; (False, lý do) nếu nhật ký bị cắt cụt hoặc có dòng trong phần cũ bị sửa.
     Lý do là một câu tiếng Việt nói rõ đã phát hiện điều gì."""
-    raise NotImplementedError("T9: viết kiem_voi_nhan_chung")
+    n_cu = diem_cu.get("kich_thuoc")
+    if not isinstance(n_cu, int) or n_cu < 0:
+        return False, "Điểm kiểm của nhân chứng không hợp lệ (thiếu hoặc sai kích thước)."
+    n_moi = len(cac_dong_moi)
+    if n_moi < n_cu:
+        return False, f"Phát hiện nhật ký bị cắt cụt: hiện chỉ còn {n_moi} dòng so với điểm kiểm cũ có {n_cu} dòng."
+    phan_cu = cac_dong_moi[:n_cu]
+    dau_cu = diem_cu.get("dau_chuoi")
+    if dau_cu is not None:
+        cb_cu = chuoi_bam(phan_cu)
+        dau_tinh = cb_cu[-1].hex() if cb_cu else bytes(32).hex()
+        if dau_tinh != dau_cu:
+            return False, f"Phát hiện có dòng trong {n_cu} dòng cũ bị sửa đổi: đầu chuỗi băm không khớp điểm kiểm."
+    goc_cu = diem_cu.get("goc_merkle")
+    if goc_cu is not None:
+        goc_tinh = goc_merkle(phan_cu).hex()
+        if goc_tinh != goc_cu:
+            return False, f"Phát hiện có dòng trong {n_cu} dòng cũ bị sửa đổi: gốc cây Merkle không khớp điểm kiểm."
+    return True, ""
 
 
 def goc_merkle(cac_dong: list[bytes]) -> bytes:
     """TODO T10. Gốc cây Merkle theo quy ước ở đầu file."""
-    raise NotImplementedError("T10: viết goc_merkle")
+    return _goc_tu_la([bam_la(d) for d in cac_dong])
 
 
 def bang_chung(cac_dong: list[bytes], i: int) -> list[bytes]:
     """TODO T10. Bằng chứng có mặt (inclusion proof) của lá thứ i (đếm từ 0): danh sách băm anh em từ dưới lên,
     đủ để người chỉ có lá i, i, n và gốc tự tính lại gốc. Độ dài không quá ceil(log2 n)."""
-    raise NotImplementedError("T10: viết bang_chung")
+    n = len(cac_dong)
+    if not (0 <= i < n):
+        raise IndexError(f"Chỉ mục lá {i} nằm ngoài phạm vi 0..{n - 1}")
+    return _bang_chung_tu_la([bam_la(d) for d in cac_dong], i)
 
 
 def kiem_bang_chung(du_lieu: bytes, i: int, n: int, bc: list[bytes], goc: bytes) -> bool:
     """TODO T10. Kiểm bằng chứng mà không cần các lá khác. Xem thuật toán ở RFC 9162 mục 2.1.3.2."""
-    raise NotImplementedError("T10: viết kiem_bang_chung")
+    if n <= 0 or i < 0 or i >= n:
+        return False
+    fn = i
+    sn = n - 1
+    r = bam_la(du_lieu)
+    for p in bc:
+        if sn == 0:
+            return False
+        if (fn & 1) == 1 or fn == sn:
+            r = bam_nut(p, r)
+            while (fn & 1) == 0 and fn != 0:
+                fn >>= 1
+                sn >>= 1
+        else:
+            r = bam_nut(r, p)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and r == goc
 
 
 def main() -> int:

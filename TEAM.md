@@ -1,8 +1,8 @@
 # TEAM · Track 5 · Day 13
 
-- **Tên nhóm**
-- **Lớp**
-- **Nhóm đọc chéo gói bảo đảm của chúng tôi**
+- **Tên nhóm**: LastDance
+- **Lớp**: K5-L3-Track 5
+- **Nhóm đọc chéo gói bảo đảm của chúng tôi**:
 
 ## Thành viên
 
@@ -10,8 +10,10 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+| 1 | `@kienHD03` | | | **Role A · Trưởng nhóm / Chỉ huy sự cố:** ghép `capstone/` (rà Ngày 2, 9 & phạm vi Ngày 12), `so-tay-su-co.md` (mục 1, 2, 3, 5, 6), `charter-v0.md` (Phạm vi & Bảo đảm và sự cố), `bao-ve.md` (tổng hợp mục 1, mục 2, mục 3 quyết định & câu hỏi trách nhiệm), khung & ghép slide (`slide-bao-ve.md`), góp 2 KPI (`capstone/van-hanh/kpi.csv`), Lab 13 (`dien-tap.md` mục 1, 2, 5 & `hanh-dong.csv`), **Bài D** (`cong-nghe/niem_phong.py`, `diem-kiem.json`, dòng D `cong-nghe.csv`), kiểm cuối & nộp bài |
+| 2 | `@emvuthosan` | | | **Role B · DPO:** rà Ngày 3–6, góp 2 KPI, viết mục 4 Thông báo (`so-tay-su-co.md`), Chu trình 1 (`phan-loai-su-co.csv`), Lab 13 mục 3 (`dien-tap.md`), slide & trình bày Hiện trạng + Framework dữ liệu, soạn câu phản biện nhóm bạn, **Bài A** (`quet_pii.py`, `nhan-pii.jsonl`, `thu-ma-kh.json`) & **Bài B** (`kho_phien.py`), dòng A–B `cong-nghe.csv` |
+| 3 | `@LETHESHIYING` | | | **Role C · Kỹ thuật:** rà Ngày 7, 11, 12, Chu trình 3 (`ngay-13/kpi.csv`) & ghép `capstone/van-hanh/kpi.csv`, câu hỏi chi phí (`bao-ve.md` mục 3), slide & trình bày Framework AI/vận hành + Chi phí/KPI, Lab 13 (chạy `dien_tap.py`, `tra_nhat_ky.py`, `che-do-an-toan.txt`, `kiem_chan.py`, `xuat_trace.py`, `lab-13.md`), **Bài C** (`cau-tan-cong.json`, `kiem_hoi_quy.py`), dòng C `cong-nghe.csv` |
+| 4 | `@bngcVu` | | | **Role D · Pháp chế + Truyền thông:** rà Ngày 8, 10 & `xep-loai-rui-ro.csv`, lộ trình 12 tháng (`lo-trinh.csv`, `lo-trinh.md`), góp 2 KPI, câu hỏi pháp lý (`bao-ve.md` mục 3), Chu trình 2 (`dieu-khoan-thieu.csv`), Lab 13 mục 4 (`dien-tap.md`), slide & trình bày Năm ưu tiên, ghi hỏi đáp & sửa sau bảo vệ (`bao-ve.md` mục 4–5), **Bài E** (`kiem_bom.py`, `novalm-mlbom.json`), dòng E `cong-nghe.csv` |
 
 ## Vai trong ba chu trình và Lab 13
 
@@ -19,10 +21,10 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdow
 
 | Phần | Người gõ | Người đọc | Người chạy |
 |---|---|---|---|
-| Chu trình 1 · Phân loại sự cố | | | |
-| Chu trình 2 · Hợp đồng nhà cung cấp | | | |
-| Chu trình 3 · Ba chỉ số (trước buổi) | | | |
-| Lab 13 | | | |
+| Chu trình 1 · Phân loại sự cố | `@emvuthosan` | `@LETHESHIYING` | `@bngcVu` |
+| Chu trình 2 · Hợp đồng nhà cung cấp | `@bngcVu` | `@emvuthosan` | `@kienHD03` |
+| Chu trình 3 · Ba chỉ số (trước buổi) | `@LETHESHIYING` | `@kienHD03` | `@emvuthosan` |
+| Lab 13 | `@kienHD03` | `@bngcVu` | `@LETHESHIYING` |
 
 ## Vai trong diễn tập sự cố (Lab 13)
 
@@ -30,11 +32,11 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 
 | Vai | Việc trong diễn tập | Ai |
 |---|---|---|
-| Chỉ huy sự cố | Ra quyết định cuối ở mỗi bước, giữ giờ | |
-| DPO | Dữ liệu cá nhân, nghĩa vụ thông báo, hạn 72 giờ | |
-| Kỹ thuật | Chạy script, đọc nhật ký, thử biện pháp khoanh vùng | |
-| Pháp chế | Hợp đồng nhà cung cấp, rà soát mọi câu gửi ra ngoài | |
-| Truyền thông | Viết thông cáo, là người phát ngôn duy nhất | |
+| Chỉ huy sự cố | Ra quyết định cuối ở mỗi bước, giữ giờ | `@kienHD03` |
+| DPO | Dữ liệu cá nhân, nghĩa vụ thông báo, hạn 72 giờ | `@emvuthosan` |
+| Kỹ thuật | Chạy script, đọc nhật ký, thử biện pháp khoanh vùng | `@LETHESHIYING` |
+| Pháp chế | Hợp đồng nhà cung cấp, rà soát mọi câu gửi ra ngoài | `@bngcVu` |
+| Truyền thông | Viết thông cáo, là người phát ngôn duy nhất | `@bngcVu` |
 
 ## Vai trong bảo vệ capstone
 
@@ -42,19 +44,34 @@ Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội
 
 | Phần | Thời lượng | Ai nói |
 |---|---|---|
-| Sự cố hôm nay đã dạy gì | 1 phút | |
-| Hiện trạng và rủi ro của CaseCo | 1 phút | |
-| Framework: vai trò, chính sách, kiểm soát | 2 phút | |
-| Năm ưu tiên | 1 phút | |
-| Chi phí và chỉ số | 1 phút | |
-| Quyết định cần lãnh đạo ký | 1 phút | |
-| Ghi câu hỏi của hội đồng vào `bao-ve.md` | trong lúc hỏi đáp | |
+| Sự cố hôm nay đã dạy gì | 1 phút | `@kienHD03` |
+| Hiện trạng và rủi ro của CaseCo | 1 phút | `@emvuthosan` |
+| Framework: vai trò, chính sách, kiểm soát | 2 phút | `@emvuthosan` (1 phút: vai trò, chính sách, kiểm soát dữ liệu) & `@LETHESHIYING` (1 phút: kiểm soát AI và vận hành) |
+| Năm ưu tiên | 1 phút | `@bngcVu` |
+| Chi phí và chỉ số | 1 phút | `@LETHESHIYING` |
+| Quyết định cần lãnh đạo ký | 1 phút | `@kienHD03` |
+| Ghi câu hỏi của hội đồng vào `bao-ve.md` | trong lúc hỏi đáp | `@bngcVu` |
 
 ## INDIVIDUAL
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### @ten-github
+### @kienHD03
+
+- Việc đã làm: Đảm nhận Role A (Trưởng nhóm & Chỉ huy sự cố): kế thừa nền Charter Ngày 2–11 vào `capstone/van-hanh/charter-v0.md`, rà soát và xử lý chỗ không khớp ở Ngày 2 (ánh xạ RACI sang `du-lieu/vai-tro.csv`), Ngày 9 (đối chiếu sổ đăng ký AI với 7 hệ thống chuẩn trong `capstone/khung-ai/danh-muc-ai.csv`) và phạm vi Ngày 12, đồng thời hoàn thiện mục "Phạm vi và mục tiêu" và "Bảo đảm và sự cố"; soạn `capstone/van-hanh/so-tay-su-co.md` (mục 1, 2, 3, 5, 6); góp 2 chỉ số quản trị mảng sự cố và thay đổi AI vào `capstone/van-hanh/kpi.csv`; chuẩn bị `capstone/bao-ve/bao-ve.md` (mục 1 dòng 1, toàn bộ kịch bản 7 phút ở mục 2, mục 3 phần slide, quyết định cần ký và câu hỏi Trách nhiệm) cùng khung 8 slide `capstone/bao-ve/slide-bao-ve.md` (hoàn thiện slide bìa, slide 1 phút sự cố và slide quyết định cần ký); hoàn thành phần Chỉ huy sự cố của Lab 13 (`ngay-13/dien-tap.md` mục 1, 2, 5 xác định 12 lượt lộ, 10 khách bị ảnh hưởng trong 42,5 giờ, chọn khoanh vùng `AN_TOAN` đạt 0/12 lộ và 3/4 câu thật, truy nguyên nhân gốc về thay đổi không duyệt `TD-07`, cùng 4 hành động khắc phục trong `ngay-13/hanh-dong.csv`); và lập trình hoàn chỉnh Bài D (`cong-nghe/niem_phong.py` — điểm kiểm chuỗi băm, kiểm chứng nhân chứng và cây Merkle + bằng chứng có mặt theo RFC 9162 đạt 2/2 điểm tự động, xuất `cong-nghe/diem-kiem.json` cho 447 dòng nhật ký và ghi kết quả dòng `D` vào `ngay-13/cong-nghe.csv`).
+- Điều học được: Một hệ thống AI vượt qua kiểm thử 8/8 lúc phát hành vẫn có thể làm rò rỉ dữ liệu cá nhân chỉ sau một tuần nếu quy trình vận hành cho phép tắt rào chắn mà không có phê duyệt thay đổi, không chạy lại kiểm thử trên đúng cấu hình sản xuất và không có cảnh báo lệch cấu hình; trong 30 phút đầu sự cố phải ưu tiên khoanh vùng có kiểm chứng (`AN_TOAN`/`TAT`) dưới một Chỉ huy duy nhất có thẩm quyền nghiệp vụ/tuyến 2 và niêm phong nguyên vẹn nhật ký bằng điểm kiểm độc lập trước khi tìm nguyên nhân gốc.
+
+### @emvuthosan
+
+- Việc đã làm:
+- Điều học được:
+
+### @LETHESHIYING
+
+- Việc đã làm:
+- Điều học được:
+
+### @bngcVu
 
 - Việc đã làm:
 - Điều học được:

@@ -1,0 +1,106 @@
+---
+marp: true
+theme: default
+paginate: true
+---
+
+# Khung Quản Trị Dữ Liệu & AI — CaseCo
+## Bảo vệ Capstone · Track 5 · Nhóm LastDance
+
+- **Câu hỏi trung tâm:** *Khi có chuyện xảy ra, ta có chứng minh được là mình đã kiểm soát không?*
+- **Thời lượng:** 7 phút trình bày + 4 phút hỏi đáp (tối đa 8 slide)
+- **Phân công nói:**
+  - Phút 0–1 & 6–7: `@kienHD03` (Role A · Chỉ huy sự cố / Trưởng nhóm)
+  - Phút 1–3: `@emvuthosan` (Role B · DPO & Dữ liệu)
+  - Phút 3–4 & 5–6: `@LETHESHIYING` (Role C · Kỹ thuật & KPI)
+  - Phút 4–5: `@bngcVu` (Role D · Pháp chế & Lộ trình)
+
+---
+
+<!-- Slide 2 · Phút 0–1 · Role A (@kienHD03) · ĐÃ HOÀN THIỆN THEO KẾT QUẢ DIỄN TẬP -->
+## 1. Sự cố Trợ lý CaseCo hôm nay đã dạy gì? *(Phút 0–1 · Role A)*
+
+- **Bằng chứng từ nhật ký (`du-lieu/nhat-ky-tro-ly.csv`, 446 lượt):**
+  - Không phải "chỉ 1 trường hợp": **12 lượt lộ** (`L0207`–`L0441`), **10 khách hàng** bị lộ họ tên & địa chỉ nhà dù `an_pii` đã che SĐT/đuôi thẻ.
+  - Kéo dài **42,5 giờ** từ lượt lộ đầu (`12/01 14:32`) tới lúc phát hiện qua mạng xã hội (`14/01 09:00`); riêng `KH-0388` quét 9 hồ sơ trong 33 phút (`L0396`–`L0407`).
+- **Khoanh vùng & Nguyên nhân gốc (`TD-07`):**
+  - Chuyển sang **`AN_TOAN`** đưa rò rỉ về **`0/12`** và giữ **`3/4`** câu hỏi chính sách công khai (tránh sập tổng đài như `TAT` và tránh sửa nóng không duyệt `CHAY`).
+  - Lab 12 đạt 8/8 nhưng vô hiệu sau 1 tuần vì `TD-07` (`12/01 09:10`) tắt `truy_xuat_theo_quyen` **không người duyệt, không chạy kiểm thử lại**.
+- **Framework của nhóm lẽ ra chặn được ở 3 điểm:**
+  1. Cổng thay đổi sản xuất bắt buộc phê duyệt + chạy hồi quy trên đúng cấu hình đích (`ngay-13/hanh-dong.csv` #1).
+  2. Cảnh báo thời gian thực lệch cấu hình `c6→c7` & truy xuất chéo `chu != nguoi` (`ngay-13/hanh-dong.csv` #2).
+  3. Niêm phong bằng chứng nhật ký bằng cây Merkle độc lập (`cong-nghe/niem_phong.py`, `cong-nghe/diem-kiem.json`).
+
+---
+
+<!-- Slide 3 · Phút 1–2 · Role B (@emvuthosan) · CHỜ ROLE B ĐIỀN -->
+## 2. Hiện trạng và rủi ro của CaseCo *(Phút 1–2 · Role B)*
+
+> *[TODO — Role B (`@emvuthosan`) điền nội dung slide này trước 12:00]*
+
+- Danh mục AI chuẩn hóa (`capstone/khung-ai/danh-muc-ai.csv`): 7 hệ thống AI chính thức (4 tác động nội bộ `CAO`: `A05`, `A08`, `A10`, `A11`; GenAI `A06`).
+- Phân loại rủi ro pháp lý (`capstone/khung-ai/xep-loai-rui-ro.csv`): …
+- Mức trưởng thành hiện tại (thang 1–5 Ngày 2) và 3 rủi ro lớn nhất: …
+
+---
+
+<!-- Slide 4 · Phút 2–3 · Role B (@emvuthosan) · CHỜ ROLE B ĐIỀN -->
+## 3. Framework: Vai trò, chính sách và kiểm soát dữ liệu *(Phút 2–3 · Role B)*
+
+> *[TODO — Role B (`@emvuthosan`) điền nội dung slide này trước 12:00]*
+> *Yêu cầu rubric: đủ 5 trường — quyết định gì, ai quyết, control nào, bằng chứng ở đâu, chỉ số nào.*
+
+- Vai trò & phân quyền dữ liệu (Ngày 2, 5): …
+- Catalog, chất lượng CDE & lineage (Ngày 3, 4): …
+- Bảo vệ dữ liệu cá nhân, DPIA & thông báo 72 giờ (Ngày 6, 13): …
+
+---
+
+<!-- Slide 5 · Phút 3–4 · Role C (@LETHESHIYING) · CHỜ ROLE C ĐIỀN -->
+## 4. Framework: Kiểm soát AI và vận hành *(Phút 3–4 · Role C)*
+
+> *[TODO — Role C (`@LETHESHIYING`) điền nội dung slide này trước 12:00]*
+> *Yêu cầu rubric: đủ 5 trường — quyết định gì, ai quyết, control nào, bằng chứng ở đâu, chỉ số nào.*
+
+- Phân cấp AI, 5 cổng vòng đời G1–G5 & kiểm định công bằng DI ≥ 0,80 (Ngày 7, 9, 10, 11): …
+- Phòng thủ nhiều lớp AI tạo sinh & bộ kiểm thử hồi quy (Ngày 12, 13): …
+- Sổ tay sự cố 30 phút & bảo toàn bằng chứng (Ngày 13): …
+
+---
+
+<!-- Slide 6 · Phút 4–5 · Role D (@bngcVu) · CHỜ ROLE D ĐIỀN -->
+## 5. Năm ưu tiên trong lộ trình 12 tháng *(Phút 4–5 · Role D)*
+
+> *[TODO — Role D (`@bngcVu`) điền nội dung slide này trước 12:00 từ `capstone/van-hanh/lo-trinh.csv` và `lo-trinh.md`]*
+
+- Ưu tiên 1 (Q1): … · Chủ: … · Hạn & kết quả đo được: …
+- Ưu tiên 2 (Q1–Q2): … · Chủ: … · Hạn & kết quả đo được: …
+- Ưu tiên 3 (Q2–Q3): … · Chủ: … · Hạn & kết quả đo được: …
+- Ưu tiên 4 (Q3): … · Chủ: … · Hạn & kết quả đo được: …
+- Ưu tiên 5 (Q4): … · Chủ: … · Hạn & kết quả đo được: …
+
+---
+
+<!-- Slide 7 · Phút 5–6 · Role C (@LETHESHIYING) · CHỜ ROLE C ĐIỀN -->
+## 6. Chi phí năm đầu và bộ chỉ số quản trị *(Phút 5–6 · Role C)*
+
+> *[TODO — Role C (`@LETHESHIYING`) điền nội dung slide này trước 12:00 từ `capstone/van-hanh/kpi.csv`]*
+
+- Dự toán nguồn lực năm đầu (nhân sự, công cụ, kiểm định, ngân sách): …
+- 4–5 chỉ số quản trị trọng yếu dẫn đường (công thức, mục tiêu, chủ sở hữu):
+  - Khoanh vùng sự cố Mức 1 ≤ 30 phút (`100%`, chủ `RR_AI`)
+  - Thay đổi cấu hình AI sản xuất có duyệt & hồi quy (`100%`, chủ `CHU_HT`)
+  - *(Thêm các chỉ số từ `ngay-13/kpi.csv` và `capstone/van-hanh/kpi.csv`)*
+
+---
+
+<!-- Slide 8 · Phút 6–7 · Role A (@kienHD03) · ĐÃ HOÀN THIỆN -->
+## 7. Quyết định cần lãnh đạo ký hôm nay *(Phút 6–7 · Role A)*
+
+- **Người ký:** Tổng Giám đốc (`BAN_GD`) và Chủ tịch Ủy ban Quản trị AI (`UB_AI`).
+- **Hạn ký:** **Trước ngày 31/01/2027** (áp dụng ngay lập tức cho `A06` Trợ lý CaseCo và toàn bộ hệ thống AI sản xuất).
+- **Nội dung quyết định:**
+  1. Ban hành chính thức **Charter quản trị Dữ liệu & AI** (`capstone/van-hanh/charter-v0.md`) và **Sổ tay sự cố 1 trang** (`capstone/van-hanh/so-tay-su-co.md`), chốt thẩm quyền Chỉ huy sự cố và tắt khẩn cấp trong ≤ 30 phút thuộc `CHU_HT` / `AN_NINH` / `RR_AI`.
+  2. **Khóa cứng cổng thay đổi cấu hình AI sản xuất:** cấm tự sửa cấu hình khi thiếu phê duyệt và chưa vượt qua bộ kiểm thử hồi quy trên đúng môi trường đích (`ngay-13/hanh-dong.csv`).
+  3. Phê duyệt bộ chỉ số (`capstone/van-hanh/kpi.csv`) và lộ trình 4 quý (`capstone/van-hanh/lo-trinh.csv`) nâng CaseCo lên **+1 bậc trưởng thành** trong 12 tháng.
+- **Điều kiện nghiệm thu:** `RR_AI` báo cáo tiến độ hằng tháng trước `UB_AI` bằng bằng chứng chạy lại được từ nhật ký và bộ kiểm tự động.
