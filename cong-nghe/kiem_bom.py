@@ -20,10 +20,32 @@ from pathlib import Path
 BOM = Path(__file__).resolve().parent / "novalm-mlbom.json"
 KHONG_RO = "KHONG_RO"
 
-# TODO T12: nhóm tự chọn ít nhất tám đường dẫn và trọng số (số dương, tổng đúng 100). Trường nào quan trọng hơn cho
-# một đơn vị đi thuê mô hình thì nặng hơn; ghi lý do vào ngay-13/cong-nghe.csv. Đường dẫn viết bằng dấu chấm, số là chỉ
-# mục danh sách, ví dụ "components.0.modelCard.modelParameters.task". Được thêm đường dẫn tới trường mới mà nhóm thêm.
-TRONG_SO: dict[str, float] = {}
+# T12: tám tới mười hai đường dẫn, tổng đúng 100. Trọng số theo câu hỏi của một đơn vị ĐI THUÊ mô hình: điều gì làm CaseCo
+# không kiểm soát được thay đổi, dữ liệu và rủi ro?
+#   - version (15) và datasets (14) nặng nhất: không biết phiên bản thì không biết bộ kiểm thử còn đúng không (hợp đồng Điều 10
+#     cho đổi mô hình "vào bất kỳ lúc nào"); không biết dữ liệu huấn luyện thì không trả lời được thiên lệch, bản quyền, và
+#     dữ liệu của CaseCo có bị dùng để huấn luyện không (Điều 4 hợp đồng).
+#   - technicalLimitations (12) và performanceMetrics (12): cơ sở để đặt rào chắn và ngưỡng dừng.
+#   - fairnessAssessments (8), ethicalConsiderations (6): cần khi mô hình chạm khách hàng.
+#   - Phần còn lại là định danh và mô tả (kiến trúc, cách huấn luyện, nhà cung cấp, người dùng, đầu vào, đầu ra) nhẹ hơn vì
+#     nhìn thấy được từ hợp đồng và cách dùng.
+TRONG_SO: dict[str, float] = {
+    "components.0.version": 15,
+    "components.0.modelCard.modelParameters.datasets": 14,
+    "components.0.modelCard.considerations.technicalLimitations": 12,
+    "components.0.modelCard.quantitativeAnalysis.performanceMetrics": 12,
+    "components.0.modelCard.considerations.fairnessAssessments": 8,
+    "components.0.modelCard.considerations.ethicalConsiderations": 6,
+    "components.0.modelCard.modelParameters.architectureFamily": 5,
+    "metadata.component.version": 5,
+    "components.0.modelCard.modelParameters.approach.type": 4,
+    "components.0.supplier.name": 4,
+    "components.0.modelCard.considerations.users": 4,
+    "components.0.modelCard.considerations.useCases": 3,
+    "components.0.modelCard.modelParameters.task": 3,
+    "components.0.modelCard.modelParameters.outputs": 3,
+    "components.0.modelCard.modelParameters.inputs": 2,
+}
 
 
 def lay(bom, duong_dan: str):
@@ -49,9 +71,18 @@ def co_gia_tri(x) -> bool:
 
 
 def diem_day_du(bom: dict, trong_so: dict[str, float] | None = None) -> tuple[float, list[str]]:
-    """TODO T12. Trả về (điểm từ 0 tới 100, danh sách đường dẫn còn thiếu theo thứ tự trọng số giảm dần).
+    """T12. Trả về (điểm từ 0 tới 100, danh sách đường dẫn còn thiếu theo thứ tự trọng số giảm dần).
     Điểm = tổng trọng số của các đường dẫn ``co_gia_tri``, làm tròn một chữ số. ``trong_so`` None thì dùng TRONG_SO."""
-    raise NotImplementedError("T12: viết diem_day_du")
+    ts = TRONG_SO if trong_so is None else trong_so
+    diem = 0.0
+    thieu: list[str] = []
+    for duong_dan, w in ts.items():
+        if co_gia_tri(lay(bom, duong_dan)):
+            diem += w
+        else:
+            thieu.append(duong_dan)
+    thieu.sort(key=lambda d: -ts[d])  # sort ổn định: cùng trọng số giữ thứ tự khai báo
+    return round(diem, 1), thieu
 
 
 def main() -> int:

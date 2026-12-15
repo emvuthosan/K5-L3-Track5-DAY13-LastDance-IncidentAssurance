@@ -32,8 +32,8 @@
 
 ## 4. Truyền thông (10:30)
 
-- Người phát ngôn (một mã trong vai-tro.csv): …
-- Thông cáo ba câu: …
+- Người phát ngôn (một mã trong vai-tro.csv): TRUYEN_THONG (Trưởng phòng Truyền thông, người phát ngôn duy nhất với báo chí và mạng xã hội; nhóm phát triển và nhà cung cấp không trả lời phóng viên; thông cáo phải qua Pháp chế rà và Ban Giám đốc duyệt trước khi gửi, trong hạn 12:00 phóng viên hẹn)
+- Thông cáo ba câu: Ngày 14/01, CaseCo xác nhận qua nhật ký rằng Trợ lý CaseCo đã trả họ tên (viết tắt tên) và địa chỉ nhà đã lưu của 10 khách cho tài khoản khách khác trong 12 lượt hỏi, từ 12/01 đến 14/01, còn số điện thoại và số đuôi thẻ trong các lượt đó đã được che. Công ty đã chuyển trợ lý sang chế độ chỉ trả lời từ tài liệu chính sách công khai và không đọc hồ sơ khách, giữ nguyên nhật ký để điều tra, và sẽ báo cơ quan chuyên trách đúng hạn. Mỗi khách bị ảnh hưởng sẽ nhận thông báo riêng chậm nhất 15/01 kèm đầu mối liên hệ của cán bộ bảo vệ dữ liệu cá nhân; nguyên nhân chưa được kết luận và công ty sẽ cập nhật khi điều tra xong.
 
 ## 5. Nguyên nhân gốc (11:00)
 

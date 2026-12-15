@@ -66,16 +66,20 @@ paginate: true
 Trợ lý dùng lọc đầu vào, truy xuất theo quyền, tách lệnh, kiểm nguồn và che dữ liệu; từng lớp có giới hạn.
 ---
 
-<!-- Slide 6 · Phút 4–5 · Role D (@bngcVu) · CHỜ ROLE D ĐIỀN -->
+<!-- Slide 6 · Phút 4–5 · Role D (@bngcVu) -->
 ## 5. Năm ưu tiên trong lộ trình 12 tháng *(Phút 4–5 · Role D)*
 
-> *[TODO — Role D (`@bngcVu`) điền nội dung slide này trước 12:00 từ `capstone/van-hanh/lo-trinh.csv` và `lo-trinh.md`]*
+Nâng mức trưởng thành từ **3 lên 4** (điểm trung bình 2,83 → từ 3,5, không chiều nào dưới 3). Mỗi việc có chủ là chức danh CaseCo; chi tiết trong `capstone/van-hanh/lo-trinh.csv`.
 
-- Ưu tiên 1 (Q1): … · Chủ: … · Hạn & kết quả đo được: …
-- Ưu tiên 2 (Q1–Q2): … · Chủ: … · Hạn & kết quả đo được: …
-- Ưu tiên 3 (Q2–Q3): … · Chủ: … · Hạn & kết quả đo được: …
-- Ưu tiên 4 (Q3): … · Chủ: … · Hạn & kết quả đo được: …
-- Ưu tiên 5 (Q4): … · Chủ: … · Hạn & kết quả đo được: …
+- **Ưu tiên 1 (Q1) · Khóa cổng thay đổi và bật cảnh báo:** chủ `CHU_HT` và `AN_NINH` · trước 31/01/2027 · 100% thay đổi cấu hình sản xuất có người duyệt và kiểm thử hồi quy; 0 lượt đọc hồ sơ khách khác mỗi ngày. *Chặn lặp lại TD-07.*
+- **Ưu tiên 2 (Q1–Q2) · Siết hợp đồng NovaLM:** chủ `PHAP_CHE` · ký phụ lục trước 30/06/2027 · 7/7 điều khoản còn thiếu, mở đầu bằng báo sự cố trong 24 giờ. *Hợp đồng hiện nói 'thời gian hợp lý' và 'cải thiện dịch vụ'.*
+- **Ưu tiên 3 (Q2–Q3) · Diễn tập và niêm phong bằng chứng:** chủ `RR_AI` và `AN_NINH` · 2 buổi diễn tập, khoanh vùng trong 30 phút; 100% sự cố có điểm kiểm lưu ở nhân chứng độc lập.
+- **Ưu tiên 4 (Q3) · Quản lý rủi ro cho 3 hệ thống EU `CAO` (A10, A08, A05):** chủ `RR_AI` · trước 30/09/2027 · 3/3 hồ sơ; DI từ 0,80 ở mọi nhóm.
+- **Ưu tiên 5 (Q4) · Đại diện EU, đánh giá sự phù hợp, chấm lại trưởng thành:** chủ `PHAP_CHE` và `RR_AI` · trước 30/11/2027 (Phụ lục III áp dụng từ 02/12/2027) · báo cáo nghiệm thu cho `UB_AI`.
+
+**Không làm trong 12 tháng:** chứng nhận ISO/IEC 42001, thay NovaLM bằng mô hình tự vận hành, mở rộng sổ sang công cụ AI tự phát.
+
+**Luật số 1:** Luật 91/2025/QH15, báo cơ quan chuyên trách trong 72 giờ kể từ lúc phát hiện. Số điều và nghị định cần `PHAP_CHE` kiểm toàn văn trước khi gửi.
 
 ---
 

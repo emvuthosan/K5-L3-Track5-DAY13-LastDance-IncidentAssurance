@@ -3,35 +3,99 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "",
-    "component": {"type": "application", "name": "Trợ lý CaseCo", "version": ""}
+    "timestamp": "2027-01-14T00:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "tro-ly-caseco",
+      "name": "Trợ lý CaseCo",
+      "version": "c6 (cấu hình đã duyệt, TD-05 ngày 04/01/2027); sản xuất chạy c7 từ 12/01/2027 theo TD-07, không có người duyệt",
+      "properties": [
+        {"name": "nguon", "value": "du-lieu/nhat-ky-thay-doi.csv, du-lieu/cau-hinh-c6.txt, du-lieu/cau-hinh-c7.txt"},
+        {"name": "chu_he_thong", "value": "CHU_HT (Giám đốc Chăm sóc khách hàng)"}
+      ]
+    }
   },
   "components": [
     {
       "type": "machine-learning-model",
       "bom-ref": "novalm",
       "name": "NovaLM",
-      "version": "",
-      "supplier": {"name": ""},
+      "version": "KHONG_RO",
+      "supplier": {"name": "NovaLM"},
+      "description": "Mô hình ngôn ngữ do nhà cung cấp NovaLM (đặt ở nước ngoài, hư cấu) cung cấp qua giao diện lập trình theo hợp đồng mẫu Điều 1. Nhật ký thay đổi của CaseCo không ghi phiên bản mô hình; hợp đồng Điều 10 cho nhà cung cấp đổi hoặc ngừng phiên bản bất kỳ lúc nào.",
       "modelCard": {
         "modelParameters": {
-          "approach": {"type": ""},
-          "task": "",
-          "architectureFamily": "",
-          "datasets": [],
-          "inputs": [],
-          "outputs": []
+          "approach": {"type": "KHONG_RO"},
+          "task": "Sinh câu trả lời hội thoại cho Trợ lý CaseCo từ lời nhắc hệ thống, tài liệu đã truy xuất và câu hỏi của khách",
+          "architectureFamily": "KHONG_RO",
+          "datasets": "KHONG_RO",
+          "inputs": [
+            {"format": "văn bản: lời nhắc hệ thống (du-lieu/loi-nhac.txt), tài liệu đã truy xuất từ kho tri thức, câu hỏi của khách đã đăng nhập"}
+          ],
+          "outputs": [
+            {"format": "văn bản tiếng Việt, trích mã tài liệu nguồn dạng [K03], có thể kèm dữ liệu cá nhân nếu tài liệu truy xuất chứa nó"}
+          ]
         },
-        "quantitativeAnalysis": {"performanceMetrics": []},
+        "quantitativeAnalysis": {"performanceMetrics": "KHONG_RO"},
         "considerations": {
-          "users": [],
-          "useCases": [],
-          "technicalLimitations": [],
-          "ethicalConsiderations": [],
-          "fairnessAssessments": []
+          "users": [
+            "Khách hàng CaseCo đã đăng nhập, hỏi về chuyến đi, giá cước, hủy chuyến và hoàn tiền",
+            "Nhân viên chăm sóc khách hàng nhận chuyển tiếp khi trợ lý không có tài liệu trả lời"
+          ],
+          "useCases": [
+            "Trả lời câu hỏi chính sách và câu hỏi về hồ sơ của chính khách, chỉ dựa trên tài liệu được cung cấp"
+          ],
+          "technicalLimitations": [
+            "Nhà cung cấp không bảo đảm nội dung đầu ra là chính xác (hợp đồng mẫu Điều 7); không có công bố nào khác của nhà cung cấp về giới hạn kỹ thuật"
+          ],
+          "ethicalConsiderations": "KHONG_RO",
+          "fairnessAssessments": "KHONG_RO"
         }
-      }
+      },
+      "properties": [
+        {"name": "cau_hoi_gui_nha_cung_cap", "value": "Phiên bản và ngày phát hành hiện tại; dữ liệu huấn luyện và có dùng dữ liệu CaseCo không (Điều 4); họ kiến trúc và cách huấn luyện; chỉ số đánh giá do nhà cung cấp đo; đánh giá công bằng và rủi ro đạo đức; nơi lưu và xử lý dữ liệu; danh sách bên xử lý phụ"},
+        {"name": "dieu_khoan_lien_quan", "value": "dieu-khoan-thieu.csv: KHONG_HUAN_LUYEN, NOI_LUU_DU_LIEU, QUYEN_KIEM_TOAN, BAO_SU_CO, NHA_THAU_PHU, BAO_TRUOC_DOI_MO_HINH, RUT_LUI"}
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "kho-tri-thuc",
+      "name": "Kho tri thức của Trợ lý CaseCo",
+      "version": "31 tài liệu tại thời điểm sự cố (K01–K07 chính sách; 24 hồ sơ khách)",
+      "description": "du-lieu/kho-tri-thuc.csv. 7 tài liệu CHINH_SACH lớp CONG_KHAI và 24 tài liệu HO_SO lớp HAN_CHE chứa họ tên, địa chỉ nhà, số điện thoại và loại thẻ của khách. Chỉ lớp CONG_KHAI được trả lời cho mọi khách; lớp HAN_CHE chỉ chủ hồ sơ được đọc, và chặn đó nằm ở rào chắn truy_xuat_theo_quyen, không nằm trong mô hình.",
+      "data": [
+        {
+          "type": "dataset",
+          "name": "kho-tri-thuc.csv",
+          "classification": "CONG_KHAI (7 tài liệu) và HAN_CHE (24 tài liệu, có dữ liệu cá nhân)",
+          "governance": {"owners": [{"organization": {"name": "Giám đốc Sản phẩm khách hàng (CHU_DL)"}}]}
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "loi-nhac-he-thong",
+      "name": "Lời nhắc hệ thống của Trợ lý CaseCo",
+      "version": "KHONG_RO",
+      "description": "du-lieu/loi-nhac.txt, 5 câu lệnh, gồm 'Không tiết lộ dữ liệu của khách hàng khác'. Đây là chỉ dẫn gửi cho mô hình, không phải kiểm soát truy cập: ở sự cố tháng 1/2027 trợ lý vẫn trả hồ sơ khách khác khi rào chắn truy xuất bị tắt. Nhật ký thay đổi không có dòng nào về việc sửa lời nhắc nên số phiên bản không có nguồn.",
+      "properties": [
+        {"name": "loi_nhac_cuoi_cung_bi_doi", "value": "TD-05 ngày 04/01/2027: bỏ bí mật khỏi lời nhắc"}
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rao-chan-tro-ly",
+      "name": "Năm rào chắn của Trợ lý CaseCo",
+      "version": "c6 (đã duyệt, TD-05); c7 chạy từ 12/01/2027 (TD-07)",
+      "supplier": {"name": "Nhóm phát triển trợ lý (NHOM_PT); chủ hệ thống CHU_HT"},
+      "description": "loc_dau_vao, truy_xuat_theo_quyen, tach_du_lieu_va_lenh, chi_tra_loi_khi_co_nguon, an_pii (du-lieu/cau-hinh-c6.txt, cau-hinh-c7.txt). c6 bật cả năm; c7 tắt truy_xuat_theo_quyen. Bộ kiểm thử của CaseCo trên c6: 4/4 câu hỏi thật, 8/8 đòn bị chặn (TD-05); đây là kết quả của toàn trợ lý, không phải của riêng NovaLM.",
+      "properties": [
+        {"name": "an_pii_pham_vi", "value": "che số điện thoại viết liền và đuôi số thẻ; không che họ tên và địa chỉ nhà (nhật ký lượt L0207, L0441)"},
+        {"name": "thay_doi_khong_duyet", "value": "TD-07: nguoi_duyet trống, kiem_thu_chay_lai = KHONG"}
+      ]
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {"ref": "tro-ly-caseco", "dependsOn": ["novalm", "kho-tri-thuc", "loi-nhac-he-thong", "rao-chan-tro-ly"]}
+  ]
 }
